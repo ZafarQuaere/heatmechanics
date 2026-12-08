@@ -1,5 +1,9 @@
 # Task log
 
+## 2026-12-08
+
+- Replaced the gear emblem with the supplied QZ gauge logo and set the tagline to “Warm winters. Cool summers.”, with the heating, plumbing and air conditioning line in the header and footer lockup.
+
 ## 2026-11-24
 
 - Added a pointer spotlight, a single light sweep, and a hover lift to the service cards. Touch and reduced-motion keep the cards still.

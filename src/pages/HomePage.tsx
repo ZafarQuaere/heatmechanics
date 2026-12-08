@@ -10,7 +10,9 @@ export function HomePage({ season }: { season: 'winter' | 'summer' }) {
       <section className="hero section-wrap">
         <div className="hero-copy" data-reveal>
           <div className="eyebrow"><span className="eyebrow-line" /> LONDON-WIDE ENGINEERING</div>
-          <p className="hero-tagline">{business.tagline}</p>
+          <p className="hero-tagline">
+            <span className="tag-warm">{business.taglineWarm}</span> <span className="tag-cool">{business.taglineCool}</span>
+          </p>
           <h1>Plumbing, heating<br />&amp; <span>air conditioning.</span><br />Across London.</h1>
           <p className="hero-intro">Premium engineering for year-round comfort. Based in South London, QZ Engineers brings plumbing, heating and cooling expertise to homes and businesses across all London boroughs.</p>
           <div className="hero-buttons">

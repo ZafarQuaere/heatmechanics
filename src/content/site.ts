@@ -32,9 +32,15 @@ export type Guide = {
   related: string[];
 };
 
+const taglineWarm = 'Warm winters.';
+const taglineCool = 'Cool summers.';
+
 export const business = {
   name: 'QZ Engineers',
-  tagline: 'WARM WINTERS, COOL SUMMERS',
+  descriptor: 'Heating · Plumbing · Air conditioning',
+  taglineWarm,
+  taglineCool,
+  tagline: `${taglineWarm} ${taglineCool}`,
   credentials: ['Gas Safe Registered', 'REFCOM Certified F-Gas Installer'],
   phone: '020 8036 1007',
   phoneHref: 'tel:+442080361007',

@@ -1,12 +1,12 @@
 # QZ Engineers — project overview
 
-Updated 13 November 2026 after implementing the [client update plan](CLIENT_UPDATE_PLAN.md). The project was previously branded HeatMechanics. The user requested QZ Engineers branding and contact details, then supplied a symbol-only replacement logo.
+Updated 8 December 2026 for the supplied gauge lockup. The project was previously branded HeatMechanics; the [client update plan](CLIENT_UPDATE_PLAN.md) of 13 November 2026 set the QZ Engineers name, contact details and an earlier symbol-only logo.
 
 ## Product
 
-Responsive marketing site for a South London plumbing, heating, gas and air-conditioning business serving homes and businesses across all London boroughs. Tagline: **WARM WINTERS, COOL SUMMERS**. Client-supplied credentials: Gas Safe Registered and REFCOM Certified F-Gas Installer. No registration numbers, reviews, opening hours or response-time promises have been invented.
+Responsive marketing site for a South London plumbing, heating, gas and air-conditioning business serving homes and businesses across all London boroughs. Tagline: **Warm winters. Cool summers.** The lockup also carries the line Heating · Plumbing · Air conditioning. Client-supplied credentials: Gas Safe Registered and REFCOM Certified F-Gas Installer. No registration numbers, reviews, opening hours or response-time promises have been invented.
 
-The supplied flame/snowflake emblem in `public/qz-engineers-logo.png` is used by the header, footer, app logo configuration and favicon. The header and footer display the emblem with QZ Engineers beside it, without the old Heat Mechanic wordmark or subtext. QZ Engineers remains in page copy, copyright, metadata and the accessible home-link name. Internal package, repository, storage and hosting identifiers remain unchanged.
+The supplied gauge emblem in `public/qz-engineers-logo.png` is used by the header, footer, app logo configuration and favicon. Header and footer place that mark beside the QZ Engineers wordmark, the service line and the two-tone tagline. QZ Engineers remains in page copy, copyright, metadata and the accessible home-link name. Internal package, repository, storage and hosting identifiers remain unchanged.
 
 ## Stack and setup
 
@@ -76,7 +76,7 @@ The original equipment hero stays in place. Four reference images from the clien
 |---|---|
 | `src/content/site.ts` | Business, credentials, coverage, services, guides, metadata, image data and prerender paths |
 | `src/App.tsx` | Routing, shell, seasonal state, LocalBusiness JSON-LD |
-| `src/components/Brand.tsx` | Supplied symbol-only logo in header/footer |
+| `src/components/Brand.tsx` | Gauge emblem, wordmark and tagline in header/footer |
 | `src/components/ContactLinks.tsx` | Call, WhatsApp, email and registered office |
 | `src/components/ContactSection.tsx` | Shared contact section |
 | `src/components/EnquiryForm.tsx` | Validation and WhatsApp handoff |
@@ -102,6 +102,6 @@ Repository context: GitHub `ZafarQuaere/heatmechanics`, Vercel project `heatmech
 - Summer preference persists after reload; mobile navigation opens and closes on link selection.
 - New service and query-string preselection work; required fields block an empty submission.
 - WhatsApp message preparation was checked with dummy data including punctuation, ampersands and a newline, without sending a message.
-- The symbol-only logo is copied directly from the user attachment without redrawing or retouching it.
+- The gauge emblem is cropped from the supplied lockup, keeping its navy field, and used with the lockup’s wordmark and tagline.
 
 No dedicated test/lint scripts exist. Automated output checks and browser checks are used for this bounded update. Historical `plan.md`, `TODO.md` and older task-log entries describe the earlier delivery; the client update plan and this overview define the current scope.
