@@ -2,6 +2,8 @@
 
 ## 2026-12-08
 
+- Applied the supplied copy corrections: Wimbledon wording, Gas Safe no. 931953, footer legal line, guides, commercial and air-conditioning text, two button labels, and a mobile Call now / WhatsApp bar.
+- Left comments for the company number, prices, reviews, logos, real job photos, opening hours, Google profile and the qzengineers.co.uk domain. The written tagline stays on the hero photo only.
 - Replaced the gear emblem with the supplied QZ gauge logo and set the tagline to “Warm winters. Cool summers.”, with the heating, plumbing and air conditioning line in the header and footer lockup.
 
 ## 2026-11-24

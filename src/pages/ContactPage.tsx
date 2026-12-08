@@ -6,8 +6,8 @@ export function ContactPage() {
     <main id="top">
       <ContactSection
         headingLevel="h1"
-        title={<>Request<br /><span>a quote.</span></>}
-        intro={`Based in South London and serving all London boroughs. Tell us about your home or business, or contact our engineers directly on ${whatsapp.display}. Prepare a message below, then review and send it in WhatsApp.`}
+        title={<>Get a free<br /><span>quote.</span></>}
+        intro={`Based in Wimbledon and covering London and the surrounding area. Tell us about your home or business, or contact us on ${whatsapp.display}. Your message opens in WhatsApp so you can check it and press send.`}
       />
     </main>
   );

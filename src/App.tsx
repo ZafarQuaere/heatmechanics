@@ -99,7 +99,7 @@ function App() {
               <Icon name="sun" size={15} /><span>Summer</span>
             </button>
           </div>
-          <Link className="nav-cta" to="/contact">Request a quote <Icon name="arrow" size={16} /></Link>
+          <Link className="nav-cta" to="/contact">Get a free quote <Icon name="arrow" size={16} /></Link>
         </div>
       </header>
 
@@ -132,18 +132,22 @@ function App() {
             <a className="footer-phone" href={business.phoneHref}>{business.phone}</a>
             <a href={business.emailHref}>{business.email}</a>
             <p>Registered office</p>
-            <address>{business.address}</address>
+            <address>{business.registeredOffice}</address>
           </div>
         </div>
         <div className="footer-bottom section-wrap">
-          <span>© {new Date().getFullYear()} {business.name}</span>
-          <span>South London roots. London-wide reach.</span>
+          <span className="footer-legal">© {new Date().getFullYear()} {business.name} is a trading name of {business.legalName}. Registered in England & Wales.{business.companyNumber ? ` Company no. ${business.companyNumber}.` : ''} Registered office: {business.registeredOffice}. Gas Safe Register no. {business.gasSafeNumber}.</span>
+          <span>Gas Safe registered · REFCOM certified · Vaillant Advance installer</span>
           <a className="back-top" href="#top">Back to top <Icon name="arrow" size={16} /></a>
         </div>
       </footer>
       <a className="whatsapp-button" href={whatsapp.href} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
         <Icon name="whatsapp" size={28} />
       </a>
+      <nav className="mobile-action-bar" aria-label="Call or WhatsApp">
+        <a className="button button-primary" href={business.phoneHref}><Icon name="phone" size={16} /> Call now</a>
+        <a className="button mobile-whatsapp" href={whatsapp.href} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={16} /> WhatsApp</a>
+      </nav>
     </div>
   );
 }

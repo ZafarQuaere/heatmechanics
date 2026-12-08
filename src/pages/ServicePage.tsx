@@ -18,14 +18,15 @@ export function ServicePage() {
           <div>
             <div className="eyebrow"><span className="eyebrow-line" /> {service.tag}</div>
             <h1>{service.headline}<br /><span>{service.headlineAccent}</span></h1>
+            {/* Faisal: add a "From £…" starting price under this title where a price is confirmed (boiler service, CP12, air conditioning service, call-out). */}
           </div>
           <p>{service.intro}</p>
         </header>
         {service.image && <figure className="service-photo" data-reveal>
           <img {...service.image} loading="lazy" />
-          <figcaption>Equipment reference · illustration of this service</figcaption>
         </figure>}
         <div className="prose" data-reveal>
+          {service.bullets && <ul>{service.bullets.map((item) => <li key={item}>{item}</li>)}</ul>}
           {service.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           <h2>What to tell us</h2>
           <ul>{service.enquiryPoints.map((point) => <li key={point}>{point}</li>)}</ul>

@@ -23,12 +23,14 @@ export type Service = {
   askLabel: string;
   faqs: Faq[];
   related: string[];
+  bullets?: string[];
   image?: { src: string; alt: string; width: number; height: number };
 };
 
 export type Guide = {
   question: string;
   paragraphs: string[];
+  bullets?: string[];
   related: string[];
 };
 
@@ -37,17 +39,24 @@ const taglineCool = 'Cool summers.';
 
 export const business = {
   name: 'QZ Engineers',
+  legalName: 'Hydrate Homes Limited',
   descriptor: 'Heating · Plumbing · Air conditioning',
   taglineWarm,
   taglineCool,
   tagline: `${taglineWarm} ${taglineCool}`,
-  credentials: ['Gas Safe Registered', 'REFCOM Certified F-Gas Installer'],
+  credentials: ['Gas Safe no. 931953', 'REFCOM certified', 'Vaillant Advance installer'],
+  gasSafeNumber: '931953',
+  // Faisal to confirm the Companies House number for Hydrate Homes Limited before it is shown.
+  companyNumber: '',
+  registeredOffice: '80 Kingston Road, London SW19 1LA',
+  // Faisal to confirm this line is answered, or replace it with 07719 988777.
   phone: '020 8036 1007',
   phoneHref: 'tel:+442080361007',
   email: 'info@qzengineers.co.uk',
   emailHref: 'mailto:info@qzengineers.co.uk',
-  address: '80 Kingston Road, SW19 1LA',
+  // Faisal: connect qzengineers.co.uk in Vercel and redirect heatmechanics.vercel.app. Canonicals and the sitemap wait on that domain.
   website: 'qzengineers.co.uk',
+  // Faisal to confirm this is the business WhatsApp number.
   whatsappDisplay: '+44 7424 082283',
   whatsappHref: 'https://wa.me/447424082283',
 };
@@ -65,15 +74,17 @@ export const businessSchema = {
     postalCode: 'SW19 1LA', addressLocality: 'London', addressCountry: 'GB',
   },
   areaServed: { '@type': 'City', name: 'London' },
+  // Faisal: add openingHours and the Google Business Profile URL (sameAs) when confirmed. Do not invent them.
 };
 
 export const coverageAreas = [
-  { title: 'South & South West', places: 'Wimbledon · South Wimbledon · Wimbledon Chase · Kingston · Merton · Wandsworth · Richmond · Clapham · Croydon · Battersea · Putney' },
+  { title: 'South & South West', places: 'Wimbledon · Southfields · Colliers Wood · Tooting · Mitcham · Merton · Wandsworth · Putney · Richmond · Sheen · Mortlake · Kingston · Clapham · Battersea · Croydon · Shirley' },
   { title: 'West & Central', places: 'Hounslow · Southall · Chelsea · Kensington · Knightsbridge · Mayfair · Westminster · Fulham · Chiswick · Ealing · Hammersmith' },
   { title: 'North & North West', places: 'Hampstead · Highgate · Camden · Islington · Finchley · Barnet · Harrow · Wembley' },
   { title: 'East & South East', places: 'Greenwich · Canary Wharf · Docklands · Hackney · Stratford · Lewisham · Bromley' },
 ];
 
+// Faisal: replace these reference images with real QZ job photos, then rewrite the alt text to describe those photos.
 export const serviceImages = {
   cooling: { src: '/images/qz-air-conditioning.webp', alt: 'A wall-mounted air conditioning unit in a bright living room', width: 1229, height: 860 },
   radiator: { src: '/images/qz-radiator.webp', alt: 'A white wall-mounted radiator in a contemporary interior', width: 1290, height: 860 },
@@ -81,9 +92,18 @@ export const serviceImages = {
   controls: { src: '/images/qz-thermostat.webp', alt: 'A wall-mounted thermostat displaying the room temperature', width: 1000, height: 1000 },
 };
 
+// Faisal: delete any of these four items the business does not offer, and update the commercial service FAQs to match.
+export const commercialGasWork = [
+  'Commercial boiler installation, servicing and repair',
+  'Catering equipment: installation, repair and gas interlock systems',
+  'Commercial gas safety inspections and certificates',
+  'Planned maintenance contracts',
+];
+
 export const services: Service[] = [
   {
     slug: 'boiler-repair-servicing',
+    // Faisal: add a "From £…" starting price and 1–2 real job photos for boiler servicing.
     image: serviceImages.radiator,
     number: '01',
     icon: 'boiler',
@@ -91,7 +111,7 @@ export const services: Service[] = [
     tag: 'HEATING',
     summary: 'Gas boiler repair, boiler servicing and heating repairs when the system is not doing its job.',
     seoTitle: 'Gas boiler repair and servicing London | QZ Engineers',
-    seoDescription: 'Gas boiler repair, boiler servicing and heating repairs for homes and businesses. Tell QZ Engineers what the boiler is doing and we will talk through the next step.',
+    seoDescription: 'Gas boiler repair and servicing in Wimbledon & London. QZ Engineers diagnoses faults and services boilers for homes and businesses.',
     headline: 'Gas boiler repair',
     headlineAccent: 'and servicing.',
     intro: 'When the heating has stopped, a room stays cold, or the boiler is due a service, this is the page to start from.',
@@ -133,7 +153,7 @@ export const services: Service[] = [
     tag: 'HEATING',
     summary: 'Boiler installation and boiler replacement, planned around the property and how the heating is used.',
     seoTitle: 'Boiler installation and replacement London | QZ Engineers',
-    seoDescription: 'Boiler installation and boiler replacement for homes and businesses, planned around the property. Gas Safe registered engineers serving London.',
+    seoDescription: 'Boiler installation and replacement in Wimbledon & London, planned around the property by Gas Safe registered engineers.',
     headline: 'Boiler installation',
     headlineAccent: 'and replacement.',
     intro: 'QZ Engineers installs and replaces boilers for homes and businesses, planned around the property and the way the heating is used.',
@@ -168,13 +188,14 @@ export const services: Service[] = [
   },
   {
     slug: 'gas-safety-checks',
+    // Faisal: add a "From £…" starting price and 1–2 real job photos for CP12 checks.
     number: '03',
     icon: 'certificate',
     title: 'Gas services & safety / CP12',
     tag: 'GAS SAFETY',
     summary: 'Gas safety inspections, landlord certificates (CP12) and gas leak detection across London.',
     seoTitle: 'Landlord gas safety certificate London | QZ Engineers',
-    seoDescription: 'Gas Safe registered engineers for gas safety inspections, CP12 landlord certificates and gas leak detection across London.',
+    seoDescription: 'Landlord gas safety certificates (CP12) and gas safety checks in Wimbledon & London from Gas Safe registered engineers.',
     headline: 'Gas services',
     headlineAccent: 'and safety checks.',
     intro: 'Our Gas Safe registered engineers provide gas safety inspections, landlord CP12 certificates and gas leak detection across London.',
@@ -216,7 +237,7 @@ export const services: Service[] = [
     tag: 'PLUMBING',
     summary: 'Plumbing installations and repairs, radiators, and first-fix and second-fix work.',
     seoTitle: 'General plumbing repairs London | QZ Engineers',
-    seoDescription: 'Plumbing installations, repairs, radiators and first-fix and second-fix plumbing across London. Contact QZ Engineers for your home or business.',
+    seoDescription: 'General plumbing, radiator work and first-fix and second-fix installations in Wimbledon & London.',
     headline: 'General plumbing',
     headlineAccent: 'and installations.',
     intro: 'Professional plumbing for homes and businesses across London, from everyday repairs to first-fix and second-fix installations.',
@@ -251,6 +272,7 @@ export const services: Service[] = [
   },
   {
     slug: 'air-conditioning',
+    // Faisal: add a "From £…" starting price and 1–2 real job photos for air conditioning.
     image: serviceImages.cooling,
     number: '05',
     icon: 'snowflake',
@@ -258,13 +280,14 @@ export const services: Service[] = [
     tag: 'COOLING',
     summary: 'Air conditioning installation and servicing for homes and businesses.',
     seoTitle: 'Air conditioning installation and servicing London | QZ Engineers',
-    seoDescription: 'Air conditioning installation and servicing for homes and businesses. Tell QZ Engineers whether you need a new system or help with one that is already fitted.',
+    seoDescription: 'Air conditioning installation, servicing and repair in Wimbledon & London by REFCOM certified engineers.',
     headline: 'Air conditioning',
     headlineAccent: 'installation and servicing.',
-    intro: 'Bespoke air conditioning installation and servicing across London from REFCOM-certified F-Gas installers.',
+    intro: 'Air conditioning installed, serviced and repaired across London by REFCOM certified engineers. We cover single rooms, whole homes, offices and shops.',
     paragraphs: [
       'Installation is a new air conditioning system planned around the room: where the indoor unit can sit, where the outdoor unit can go, and how the pipework can run.',
-      'Servicing is for a system that is already in place. The visit checks that the unit is cooling as it should and looks at the basics that keep it running.',
+      'An annual service keeps your system cooling efficiently. We clean the filters and coils, check refrigerant pressures and test that everything is working as it should.',
+      'Air conditioning can heat as well as cool, so it’s a year-round option for offices, garden rooms and loft rooms.',
       'If the unit is fitted but no longer cooling, say what it is doing. We will look at the existing system and tell you what we find before further work.',
     ],
     enquiryPoints: [
@@ -300,7 +323,7 @@ export const services: Service[] = [
     tag: 'HOT WATER',
     summary: 'Vented and unvented hot-water cylinder installation, planned around your hot-water needs.',
     seoTitle: 'Vented & Unvented Hot-Water Cylinders London | QZ Engineers',
-    seoDescription: 'Vented and unvented hot-water cylinder installation for homes and businesses across London. Discuss your system with QZ Engineers.',
+    seoDescription: 'Vented and unvented hot-water cylinder installation in Wimbledon & London, including Part G unvented systems.',
     headline: 'Hot-water cylinders',
     headlineAccent: 'vented and unvented.',
     intro: 'Vented and unvented cylinder installations for homes and businesses across London, with hot-water safety at the centre of the work.',
@@ -339,16 +362,15 @@ export const services: Service[] = [
     icon: 'catering',
     title: 'Commercial gas & catering equipment',
     tag: 'COMMERCIAL',
-    summary: 'Commercial gas work and support for professional catering equipment.',
+    summary: 'Commercial boilers, catering equipment, gas interlocks and gas safety certificates for restaurants, offices and shops.',
     seoTitle: 'Commercial gas and catering equipment London | QZ Engineers',
-    seoDescription: 'Commercial gas work and support for professional catering equipment. For businesses — not a maintenance contract or a separate commercial inspection.',
+    seoDescription: 'Commercial boilers, catering equipment, gas interlocks and gas safety certificates for restaurants, offices and shops in Wimbledon & London.',
     headline: 'Commercial gas',
     headlineAccent: 'and catering equipment.',
-    intro: 'Practical support for commercial gas and professional catering equipment in businesses.',
+    intro: 'We hold commercial gas qualifications and work with restaurants, takeaways, offices, shops and landlords. Our commercial work includes:',
+    bullets: commercialGasWork,
     paragraphs: [
-      'This service is for businesses that use gas in a commercial setting, including kitchens with professional catering equipment. It is separate from a domestic boiler service.',
-      'Tell us what the equipment is and what it is doing: an existing catering appliance, a commercial gas installation, or a fault on equipment you already use. We will say whether it sits within this service.',
-      'A boiler that heats an office or other business premises belongs under boiler repair, servicing, installation or replacement. A landlord gas safety certificate has its own page. We do not list maintenance contracts or a separate commercial gas safety inspection.',
+      'Tell us about your premises and equipment, and we’ll arrange a visit.',
     ],
     enquiryPoints: [
       'The type of business and the equipment involved',
@@ -361,15 +383,15 @@ export const services: Service[] = [
     faqs: [
       {
         question: 'Do you offer commercial boiler servicing or a maintenance contract?',
-        answer: 'Those are not listed services. A boiler that heats a business premises can be discussed under boiler repair, servicing, installation or replacement.',
+        answer: 'Yes. Commercial boiler installation, servicing and repair, and planned maintenance contracts, are part of this service. Tell us about the premises and the equipment.',
       },
       {
         question: 'Can you carry out a commercial gas safety inspection?',
-        answer: 'We do not list a separate commercial gas safety inspection. Landlord gas safety checks and CP12 certificates are described on the gas safety page. For catering equipment, describe the job and we will confirm whether this service fits.',
+        answer: 'Yes. We carry out commercial gas safety inspections and certificates, alongside catering equipment and gas interlock work. A landlord CP12 for a rented home is on the gas safety page.',
       },
       {
         question: 'Which businesses is this for?',
-        answer: 'Businesses that need commercial gas work or support for professional catering equipment. Include what the premises is used for.',
+        answer: 'Restaurants, takeaways, offices, shops and landlords. Tell us about the premises and the equipment, and we will arrange a visit.',
       },
     ],
     related: ['gas-safety-checks', 'boiler-repair-servicing', 'boiler-installation-replacement'],
@@ -380,7 +402,7 @@ export const services: Service[] = [
     image: serviceImages.controls,
     summary: 'Underfloor heating installation, thermostats and system power flushing.',
     seoTitle: 'Underfloor Heating & Thermostats London | QZ Engineers',
-    seoDescription: 'Underfloor heating installation, thermostats and heating system power flushing across London. Discuss your home or business with QZ Engineers.',
+    seoDescription: 'Underfloor heating, thermostats and power flushing in Wimbledon & London for homes and businesses.',
     headline: 'Underfloor heating', headlineAccent: 'and better control.',
     intro: 'Comfort from the ground up. Underfloor heating, thermostats and system power flushing for properties across London.',
     paragraphs: [
@@ -404,73 +426,71 @@ export const guides: Guide[] = [
   {
     question: 'What is a CP12?',
     paragraphs: [
-      'A CP12 is the everyday name for a landlord gas safety record. It is the certificate produced after a gas safety check of the appliances and flues that the visit covers.',
-      'In the UK, a landlord is generally required to have the gas appliances they provide checked at least every 12 months, and to keep a record that can be shown to tenants. QZ Engineers carries out those gas safety checks for landlords, homes and properties. This site does not quote a registration number.',
-      'If you live in the home and you are not letting it, you can still ask for a gas safety check. Say that in the enquiry so the visit is not treated as a landlord record.',
+      'A CP12 is the common name for a Landlord Gas Safety Record. It’s the certificate you get after a Gas Safe registered engineer checks the gas appliances, pipework and flues in a rented property.',
+      'UK landlords must have a gas safety check carried out every 12 months and give a copy of the record to their tenants. We carry out CP12 checks for landlords, letting agents and housing providers across London.',
+      'Homeowners can book a gas safety check too, for peace of mind or before selling. Just let us know it’s your own home when you enquire.',
     ],
     related: ['gas-safety-checks', 'boiler-repair-servicing'],
   },
   {
-    question: 'How often do people book boiler servicing?',
+    question: 'How often should a boiler be serviced?',
     paragraphs: [
-      'Boiler servicing is a planned visit to a boiler that is already in use. Many manufacturers recommend a service about once a year. That is a recommendation, not an interval this site can set for every home.',
-      'A service is different from a repair. Repair is for a fault: no heat, no hot water, a leak, a noise, or a boiler that will not stay on. If the property is let, the landlord gas safety check is a separate record from a routine service. You can ask for both in one enquiry.',
+      'Most manufacturers recommend a service once a year, and it’s usually required to keep your boiler warranty valid. A yearly service keeps the boiler running safely and efficiently and catches small problems before they turn into breakdowns.',
+      'A service is different from a repair. If your boiler has a fault, such as no heating, no hot water, a leak, strange noises or a boiler that keeps cutting out, ask for a repair. Landlords can book the annual service and the CP12 in the same visit.',
     ],
     related: ['boiler-repair-servicing', 'gas-safety-checks'],
   },
   {
-    question: 'Should a boiler be repaired or replaced?',
+    question: 'Should I repair or replace my boiler?',
     paragraphs: [
-      'A repair is the usual starting point when the boiler has a clear fault and otherwise heats the property. Replacement is the conversation when the same faults keep coming back, parts are no longer practical, or the boiler cannot heat the building properly.',
-      'The right plan depends on the property, existing boiler, controls and hot-water needs. Mention any radiator or thermostat changes you want to discuss at the same time.',
-      'In the enquiry, include the symptoms, the age of the boiler if you know it, and whether the property is a home or a business.',
+      'If your boiler has a single fault and otherwise works well, a repair is usually the best value. It’s time to think about replacing it when breakdowns keep happening, parts are hard to get, or it can’t keep the home warm.',
+      'We’ll give you an honest recommendation either way. When you get in touch, tell us the symptoms, roughly how old the boiler is, and whether it’s a home or a business.',
     ],
     related: ['boiler-repair-servicing', 'boiler-installation-replacement'],
   },
   {
     question: 'What does Part G mean for an unvented cylinder?',
     paragraphs: [
-      'An unvented cylinder stores hot water under mains pressure. Installing one has to follow Part G of the Building Regulations, which covers hot water safety for this kind of cylinder, including the safety controls the installation needs.',
-      'QZ Engineers lists unvented cylinder installation with those requirements kept in view. It is separate from general plumbing. If a boiler is being replaced at the same time, say so.',
+      'An unvented cylinder stores hot water at mains pressure, which gives you strong showers and hot water at every tap. Because it’s under pressure, installing one must comply with Part G of the Building Regulations, which covers the safety valves and controls the system needs.',
+      'Our engineers are qualified to install and service unvented cylinders. If you’re replacing your boiler at the same time, let us know so we can plan both together.',
     ],
     related: ['unvented-cylinder-installation', 'boiler-installation-replacement'],
   },
   {
-    question: 'What does the commercial gas service cover?',
+    question: 'What commercial gas work do you do?',
     paragraphs: [
-      'Commercial gas and catering equipment is for businesses that use commercial gas or professional catering appliances. The useful enquiry describes the equipment, the premises, and what is happening.',
-      'Commercial boiler servicing, heating maintenance contracts, and a separate commercial gas safety inspection are not listed services. A boiler in a business can be discussed under boiler repair, servicing, installation or replacement. A landlord gas safety certificate has its own page.',
+      'We hold commercial gas qualifications and work with restaurants, takeaways, offices, shops and landlords. Our commercial work includes:',
+      'Tell us about your premises and equipment, and we’ll arrange a visit.',
     ],
+    bullets: commercialGasWork,
     related: ['commercial-gas-catering', 'gas-safety-checks', 'boiler-repair-servicing'],
   },
   {
-    question: 'What happens when you use the enquiry form?',
+    question: 'How do I get a quote?',
     paragraphs: [
-      'Choose a service and enter your contact details and a description of the job. Continue in WhatsApp opens a prepared message for you to review and send. Opening WhatsApp does not send the message automatically.',
-      `You can also call ${business.phone} or email ${business.email}. Enquiry details are not saved by this site.`,
+      'Fill in the short form and tap “Continue in WhatsApp”. Your message opens ready to send, so you can check it first.',
+      `You can also call us on ${business.phone} or email ${business.email}.`,
     ],
-    related: ['underfloor-heating', 'gas-safety-checks'],
+    related: ['boiler-repair-servicing', 'gas-safety-checks'],
   },
 ];
 
 export const homeSeo = {
   title: 'QZ Engineers | Plumbing, Heating & Air Conditioning London',
-  description: 'Plumbing, heating, boiler and air conditioning services across London. QZ Engineers: Gas Safe Registered and REFCOM Certified F-Gas Installer, based in South London.',
+  description: 'Gas Safe registered heating, plumbing and air conditioning engineers in Wimbledon & London. QZ Engineers fixes, services and installs boilers, hot water and air conditioning.',
 };
 export const guidesSeo = {
   title: 'Heating, Plumbing & AC Guides | QZ Engineers London',
-  description: 'Answers on CP12, boiler servicing, hot-water cylinders, underfloor heating and contacting QZ Engineers for plumbing, heating and air conditioning in London.',
+  description: 'Straight answers on CP12, boiler servicing, boiler replacement and air conditioning from QZ Engineers in Wimbledon & London.',
 };
 export const contactSeo = {
   title: 'Contact QZ Engineers | London Plumbing, Heating & AC',
-  description: 'Call 020 8036 1007, email info@qzengineers.co.uk or prepare a WhatsApp enquiry. QZ Engineers serves homes and businesses across all London boroughs.',
+  description: 'Call 020 8036 1007, email info@qzengineers.co.uk or send a WhatsApp enquiry. QZ Engineers is based in Wimbledon and covers London.',
 };
 export const notFoundSeo = {
   title: 'Page not found | QZ Engineers',
   description: 'Browse QZ Engineers services across London, read the guides, or start an enquiry.',
 };
-export const homeServicesLead = 'Boilers, air conditioning, gas safety, plumbing, hot-water cylinders and underfloor heating — practical engineering for homes and businesses across London.';
-
 export function servicePath(slug: string) {
   return `/services/${slug}`;
 }

@@ -9,13 +9,19 @@ export function GuidesPage() {
           <div className="eyebrow"><span className="eyebrow-line" /> USEFUL ANSWERS</div>
           <h1>Guides and<br /><span>common questions.</span></h1>
         </div>
-        <p>Short answers that sit alongside the services. No prices, coverage area, or promised arrival time.</p>
+        <p>Straight answers to the questions we’re asked most. Can’t find yours? Call or WhatsApp us.</p>
       </header>
       <div className="faq-list guide-list" data-reveal>
         {guides.map((guide) => (
           <details key={guide.question} open>
             <summary>{guide.question}</summary>
-            {guide.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {guide.bullets ? (
+              <>
+                <p>{guide.paragraphs[0]}</p>
+                <ul>{guide.bullets.map((item) => <li key={item}>{item}</li>)}</ul>
+                {guide.paragraphs.slice(1).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </>
+            ) : guide.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             <p className="prose-links">
               {getRelatedServices(guide.related).map((service) => (
                 <Link key={service.slug} to={servicePath(service.slug)}>{service.title}</Link>
@@ -28,7 +34,7 @@ export function GuidesPage() {
         <h2>All services</h2>
         <p className="prose-links">
           {services.map((service) => <Link key={service.slug} to={servicePath(service.slug)}>{service.title}</Link>)}
-          <Link to="/contact">Request a quote</Link>
+          <Link to="/contact">Get a free quote</Link>
         </p>
       </div>
     </main>

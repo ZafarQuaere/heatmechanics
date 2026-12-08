@@ -47,7 +47,7 @@ export function EnquiryForm({ serviceSlug }: { serviceSlug?: string }) {
       </label>
       <label>A few details<textarea name="details" rows={3} placeholder="Tell us what’s happening…" /></label>
       <button className="button button-submit" type="submit">Continue in WhatsApp <Icon name="arrow" size={17} /></button>
-      <p className="form-disclaimer">Opens your details in WhatsApp. Review the message and press send there to contact us. This site does not save your enquiry. Prefer email? <a href={business.emailHref}>Email QZ Engineers</a>.</p>
+      <p className="form-disclaimer">Your message opens in WhatsApp so you can check it and press send. We’ll get back to you as soon as possible. Prefer email? <a href={business.emailHref}>Email QZ Engineers</a>.</p>
       {preparedUrl && <p className="form-notice" role="status">Your message is ready. Nothing has been sent automatically. If WhatsApp did not open, <a href={preparedUrl} target="_blank" rel="noopener noreferrer">open your prepared enquiry</a>.</p>}
     </form>
   );

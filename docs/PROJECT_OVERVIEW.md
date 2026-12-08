@@ -4,9 +4,9 @@ Updated 8 December 2026 for the supplied gauge lockup. The project was previousl
 
 ## Product
 
-Responsive marketing site for a South London plumbing, heating, gas and air-conditioning business serving homes and businesses across all London boroughs. Tagline: **Warm winters. Cool summers.** The lockup also carries the line Heating · Plumbing · Air conditioning. Client-supplied credentials: Gas Safe Registered and REFCOM Certified F-Gas Installer. No registration numbers, reviews, opening hours or response-time promises have been invented.
+Responsive marketing site for a Wimbledon plumbing, heating, gas and air-conditioning business serving homes, landlords and businesses across London. Tagline: **Warm winters. Cool summers.** The words sit on the hero photo. The header and footer use the QZ emblem and the line Heating · Plumbing · Air conditioning, without a second written tagline. Visible credentials: Gas Safe Register no. 931953, REFCOM certified, and Vaillant Advance installer. The company number, starting prices, reviews, opening hours, official logos and real job photos are still waiting on the client.
 
-The supplied gauge emblem in `public/qz-engineers-logo.png` is used by the header, footer, app logo configuration and favicon. Header and footer place that mark beside the QZ Engineers wordmark, the service line and the two-tone tagline. QZ Engineers remains in page copy, copyright, metadata and the accessible home-link name. Internal package, repository, storage and hosting identifiers remain unchanged.
+The supplied gauge emblem in `public/qz-engineers-logo.png` is used by the header, footer, app logo configuration and favicon. Header and footer place that mark beside the QZ Engineers wordmark and the service line. QZ Engineers remains in page copy, copyright, metadata and the accessible home-link name. Internal package, repository, storage and hosting identifiers remain unchanged.
 
 ## Stack and setup
 
@@ -52,10 +52,12 @@ Unknown paths/slugs render the existing not-found page. Header links target serv
 
 Business details live in `src/content/site.ts`:
 
-- Telephone: **020 8036 1007**, `tel:+442080361007`.
-- WhatsApp navigation and enquiry handoff: **+44 7424 082283**, `https://wa.me/447424082283`.
+- Telephone: **020 8036 1007**, `tel:+442080361007`. Still to confirm, or replace with 07719 988777.
+- WhatsApp navigation and enquiry handoff: **+44 7424 082283**, `https://wa.me/447424082283`. Still to confirm.
 - Email: **info@qzengineers.co.uk**.
-- Registered office: **80 Kingston Road, SW19 1LA**. This is not described as a walk-in branch.
+- Trading name of **Hydrate Homes Limited**. The company number is not shown until it is confirmed.
+- Registered office in the footer: **80 Kingston Road, London SW19 1LA**. This is not described as a walk-in branch.
+- Gas Safe Register no. **931953**.
 - Client's intended website: **qzengineers.co.uk**. Production domain configuration was not changed.
 
 The shared enquiry form asks for name, email, postcode, service and details. All except details are required. Service pages preselect their service; `/contact?service=<known-slug>` also preselects it.
@@ -76,7 +78,7 @@ The original equipment hero stays in place. Four reference images from the clien
 |---|---|
 | `src/content/site.ts` | Business, credentials, coverage, services, guides, metadata, image data and prerender paths |
 | `src/App.tsx` | Routing, shell, seasonal state, LocalBusiness JSON-LD |
-| `src/components/Brand.tsx` | Gauge emblem, wordmark and tagline in header/footer |
+| `src/components/Brand.tsx` | Gauge emblem, wordmark and service line in header/footer |
 | `src/components/ContactLinks.tsx` | Call, WhatsApp, email and registered office |
 | `src/components/ContactSection.tsx` | Shared contact section |
 | `src/components/EnquiryForm.tsx` | Validation and WhatsApp handoff |
@@ -91,7 +93,7 @@ The original equipment hero stays in place. Four reference images from the clien
 
 ## SEO and hosting
 
-Titles and descriptions now use QZ Engineers and London service intent. LocalBusiness JSON-LD contains only supplied name, phone, email, office and London coverage; no fabricated ratings, hours or credential identifiers. Canonicals, sitemap and social URLs remain deferred until the final production hostname is settled. `robots.txt` allows crawl.
+Titles and descriptions now use QZ Engineers, with service descriptions naming Wimbledon and London. LocalBusiness JSON-LD contains the supplied name, phone, email, office and London coverage. Opening hours and the Google Business Profile URL are not included until they are supplied. Canonicals, sitemap and social URLs remain deferred until the final production hostname is settled. `robots.txt` allows crawl.
 
 Repository context: GitHub `ZafarQuaere/heatmechanics`, Vercel project `heatmechanics`, previously documented host `heatmechanics.vercel.app`. These identifiers are retained. Remote deployment state and Git auto-deploy configuration were not checked. No production deployment, domain reassignment or project migration was performed for this update.
 
@@ -102,6 +104,6 @@ Repository context: GitHub `ZafarQuaere/heatmechanics`, Vercel project `heatmech
 - Summer preference persists after reload; mobile navigation opens and closes on link selection.
 - New service and query-string preselection work; required fields block an empty submission.
 - WhatsApp message preparation was checked with dummy data including punctuation, ampersands and a newline, without sending a message.
-- The gauge emblem is cropped from the supplied lockup, keeping its navy field, and used with the lockup’s wordmark and tagline.
+- The gauge emblem is used in the header and footer. The written tagline remains on the hero photo. A mobile bar shows Call now and WhatsApp.
 
 No dedicated test/lint scripts exist. Automated output checks and browser checks are used for this bounded update. Historical `plan.md`, `TODO.md` and older task-log entries describe the earlier delivery; the client update plan and this overview define the current scope.

@@ -11,9 +11,6 @@ export function Brand({ footer = false, onClick }: { footer?: boolean; onClick?:
           <span className="wordmark-name">Engineers</span>
         </span>
         <span className="business-descriptor">{business.descriptor}</span>
-        <strong className="business-tagline">
-          <span className="tag-warm">{business.taglineWarm}</span> <span className="tag-cool">{business.taglineCool}</span>
-        </strong>
       </span>
     </Link>
   );
